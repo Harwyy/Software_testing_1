@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ModelTest {
 
-    @Test()
+    @Test
     @Order(1)
     void testHumanCreation(){
         Human human = new Human(1, 75);
@@ -20,7 +20,7 @@ public class ModelTest {
         assertEquals("Human", human.getSpecies());
     }
 
-    @Test()
+    @Test
     @Order(2)
     void testOtherCreatureCreation(){
         OtherCreature crow = new OtherCreature(2, "Crow", 100);
