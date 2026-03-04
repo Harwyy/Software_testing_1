@@ -74,10 +74,10 @@ public class ModelTest {
     @Order(5)
     @DisplayName("Совпадение мнения и факта → внимание = 100")
     void testMatchObserverAttention(){
-        Map<String, Integer> actualRank = Map.of("Dolphin", 1, "Human", 2, "Crow", 3);
+        Map<String, Integer> actualRank = Map.of("Dolphin", 1, "Human", 3, "Crow", 2);
 
         Observer observer = new Observer(1, "Independent observer");
-        observer.setBelievedRanking(Map.of("Human", 2, "Dolphin", 1));
+        observer.setBelievedRanking(Map.of("Human", 3, "Dolphin", 1));
 
         Attention attention = new Attention(observer);
 
@@ -157,7 +157,29 @@ public class ModelTest {
         Observer observer = new Observer(1, "Independent observer");
         observer.setBelievedRanking(Map.of("Human", 2));
         Attention attention = new Attention(observer);
-        assertThrows(NullPointerException.class,
-                () -> attention.calculateAttention(null, actualRank));
+        assertThrows(NullPointerException.class, () -> attention.calculateAttention(null, actualRank));
+    }
+
+    @Test
+    @Order(12)
+    @DisplayName("Наблюдатель считает коррекно о существе")
+    void testBeliefDefineCreatureCorrect(){
+        Map<String, Integer> actualRank = Map.of("Dolphin", 1, "Crow", 3, "Human", 2);
+        Observer observer = new Observer(1, "Independent observer");
+        observer.setBelievedRanking(Map.of("Human", 2));
+        assertTrue(observer.isBeliefDefineCreature(actualRank, "Human"));
+    }
+
+    @Test
+    @Order(13)
+    @DisplayName("Наблюдатель считает некоррекно о существе")
+    void testBeliefDefineCreatureIncorrect(){
+        Map<String, Integer> actualRank = Map.of("Dolphin", 1, "Crow", 2, "Human", 3);
+        Observer observer = new Observer(1, "Independent observer");
+        observer.setBelievedRanking(Map.of("Human", 2));
+        assertFalse(observer.isBeliefDefineCreature(actualRank, "Human"));
+        assertFalse(observer.isBeliefDefineCreature(actualRank, "Unknown"));
+        assertFalse(observer.isBeliefDefineCreature(actualRank, null));
+        assertFalse(observer.isBeliefDefineCreature(actualRank, ""));
     }
 }

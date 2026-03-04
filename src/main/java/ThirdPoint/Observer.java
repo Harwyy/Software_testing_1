@@ -31,6 +31,16 @@ public class Observer {
         return true;
     }
 
+    public boolean isBeliefDefineCreature(Map<String, Integer> actualRanking, String creature){
+        if (believedRanking == null || actualRanking == null || creature == null){
+            return false;
+        }
+        if (!believedRanking.containsKey(creature) || !actualRanking.containsKey(creature)){
+            return false;
+        }
+        return believedRanking.get(creature).equals(actualRanking.get(creature));
+    }
+
     public void setBelievedRanking(Map<String, Integer> believedRanking) {
         if (believedRanking == null) {
             this.believedRanking = new HashMap<>();
